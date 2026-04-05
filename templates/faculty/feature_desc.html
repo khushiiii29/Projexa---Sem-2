@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ feature_title }}{% endblock %}
+{% block content %}
+{% set session_expiry_ts = session_expiry_ts or (session and session.get('_session_start')) %}
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:70vh;text-align:center;">
+  <i class="{{ feature_icon }}" style="font-size:5rem;color:var(--primary);"></i>
+  <h1 style="margin-top:1rem;font-size:2.5rem;">{{ feature_title }}</h1>
+  <p style="margin-top:1rem;font-size:1.25rem;color:var(--text-muted);max-width:500px;">
+    {{ feature_desc }}
+  </p>
+</div>
+{% endblock %}
